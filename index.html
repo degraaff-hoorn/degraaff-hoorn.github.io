@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>De Graaff en verwanten</title>
+<meta name="claude:search" content="Familiepagina met alle gevonden mensen rond de familie De Graaff uit Hoorn: voorouders, broers en zussen, ooms, tantes, aangetrouwden en kinderen. Je klapt een stamboom in en uit, bladert per generatie door de gezinnen, zoekt op naam of plaats en opent van iedereen een kaart met gegevens en akten. Ingericht als een oud archief in perkament en roestrood.">
+<meta name="description" content="Voorouders, ooms, tantes en andere verwanten van de familie De Graaff uit Hoorn.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238b3a2b'/%3E%3Cpath d='M16 6v8M8 24v-6h16v6M16 14v4' stroke='%23fbf6ea' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4ecd8,#1c1611);--card:light-dark(#fbf6ea,#29211a);--ink:light-dark(#3b2a1e,#efe4cf);
+ --mute:light-dark(#66523f,#bfad93);--line:light-dark(#d9c7a6,#4a3c2f);--rust:light-dark(#8b3a2b,#e59a84);--tint:light-dark(#efdfc0,#382a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--rust)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:#8b3a2b;color:#fbf6ea}
+header img{display:block;width:100%;height:clamp(180px,34vw,380px);object-fit:cover;object-position:center 60%}
+header .wrap{padding-block:26px 30px}
+h1{font-size:clamp(34px,6vw,54px)}
+header p{max-width:62ch;margin:10px 0 0}
+header small{display:block;font-size:14px;margin-top:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.bar input{flex:1 1 230px;min-height:46px;padding:0 14px;border:1px solid var(--mute);border-radius:6px;background:var(--card)}
+.bar nav{display:flex;gap:18px}.bar nav a{padding:10px 0}
+main{padding-block:26px 60px}
+section+section{margin-top:54px}
+h2{font-size:clamp(27px,4vw,36px);margin-bottom:6px}
+.lead{color:var(--mute);max-width:66ch;margin:0 0 20px}
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+.fam{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 16px 12px}
+.fam h3{font-size:23px}.fam h3 button{font:inherit;line-height:1.2}
+.fam>p{margin:4px 0 10px;color:var(--mute);font-size:16px}
+.lnk{background:none;border:0;padding:0;color:var(--rust);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+ul{list-style:none;margin:0;padding:0}
+.kid{border-top:1px solid var(--line);padding:3px 0}
+.kid ul{border-left:2px solid var(--line);margin:0 0 8px 6px;padding-left:10px}
+.p{display:block;width:100%;text-align:left;background:none;border:0;border-radius:5px;padding:8px 6px;cursor:pointer}
+.p:hover{background:var(--tint)}
+.p b{font-weight:600}.p span{display:block;font-size:15.5px;color:var(--mute)}
+.p.v b{color:var(--rust)}
+.p[disabled]{cursor:default}.p[disabled]:hover{background:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px 34px}
+.facts li{border-top:2px solid var(--rust);padding:12px 0}
+details{margin-top:14px}summary{cursor:pointer;min-height:44px;padding:8px 0;color:var(--rust)}
+#lijst{columns:300px;column-gap:26px}#lijst li{break-inside:avoid}
+#lijst h3{font-size:24px;color:var(--rust);margin:14px 6px 4px;break-after:avoid}
+dialog{width:min(620px,100%);max-width:100%;max-height:90dvh;margin:auto;border:0;border-radius:10px;background:var(--card);color:var(--ink);padding:0}
+dialog::backdrop{background:#1c1611b3}
+dialog .in{padding:22px 20px 26px}
+dialog h2{padding-right:56px}
+.x{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:24px;line-height:1;cursor:pointer}
+dl{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:6px 16px;margin:16px 0}
+dt{color:var(--mute)}dd{margin:0}
+dialog h3{font-size:22px;margin:20px 0 4px}
+dialog p{margin:10px 0}
+.srcs a{display:inline-block;padding:7px 14px 7px 0}
+.c{display:inline-block;font-size:14px;border:1px solid currentColor;border-radius:99px;padding:1px 10px;margin-top:8px}
+.z{color:light-dark(#2f6b3a,#93c99c)}.w{color:light-dark(#85590a,#e3b964)}.o{color:light-dark(#9b2f22,#f0a093)}
+#boomvak{overflow:auto;height:min(76vh,760px);border:1px solid var(--line);border-radius:8px;background:var(--card);padding:18px;cursor:grab;overscroll-behavior:contain}
+#boomvak.pak{cursor:grabbing;user-select:none}
+#stam{width:max-content;--t:var(--mute)}
+.knop{min-height:44px;padding:0 14px;border:1px solid var(--mute);border-radius:6px;background:var(--card);cursor:pointer}
+.knop:hover{background:var(--tint)}
+.knoppen{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.nd{display:flex;align-items:center;position:relative;padding-block:6px}
+.t1{--t:light-dark(#8b3a2b,#e59a84)}.t2{--t:light-dark(#8a5a00,#e0b050)}.t3{--t:light-dark(#2f6b3a,#8fca98)}.t4{--t:light-dark(#2b5f86,#8dbfe2)}
+.blad{width:226px;flex:none;background:var(--bg);border:2px solid var(--t);border-radius:8px;padding:2px}
+.blad.hier{outline:4px solid var(--t);outline-offset:2px}
+.blad .p{font-size:17px;padding:7px 8px;line-height:1.3}.blad .p span{font-size:14.5px}
+.blad .p.v b{color:var(--t)}
+.blad ul{border-top:1px solid var(--line);margin:0 6px}.blad li li{border-left:2px solid var(--line);margin-left:6px}
+.blad li .p{font-size:15.5px;padding:6px 4px}
+.sib{display:block;width:100%;min-height:40px;padding:4px 8px;border:0;background:none;text-align:left;font-size:15px;color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.op{flex:none;position:relative;width:34px;height:34px;margin-left:-3px;border:2px solid var(--t);border-radius:50%;background:var(--bg);font-size:20px;line-height:1;cursor:pointer;z-index:1}
+.op::before{content:"";position:absolute;inset:-7px}
+.up{padding-left:44px;position:relative}
+.up::before{content:"";position:absolute;left:0;top:50%;width:22px;border-top:2px solid var(--t)}
+.up>.nd::before{content:"";position:absolute;left:-22px;top:50%;width:22px;border-top:2px solid var(--t)}
+.up>.nd::after{content:"";position:absolute;left:-22px;top:50%;bottom:0;border-left:2px solid var(--t)}
+.up>.nd:last-child::after{top:0;bottom:50%}.up>.nd:only-child::after{display:none}
+.up[hidden],.blad ul[hidden]{display:none}
+.takken{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 12px}.takken span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--t);margin-right:7px;vertical-align:-1px}
+footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:16px;color:var(--mute)}
+@media(max-width:600px){.blad{width:188px}#boomvak{padding:10px}.knop{font-size:16px;padding:0 11px}html{scroll-padding-top:136px}.bar nav{gap:14px;font-size:16px}dialog{height:100dvh;max-height:none;border-radius:0}}
+</style>
+</head>
+<body>
+<header><img src="hoorn.jpg" alt="Geschilderd gezicht op de stad Hoorn vanaf het water, met schepen">
+<div class="wrap"><h1>De Graaff en verwanten</h1>
+<p>Iedereen die tot nu toe is gevonden: ouders en voorouders, maar ook broers, zussen, ooms, tantes, aangetrouwden en hun kinderen.</p>
+<p id="tel"></p>
+<small>Schilderij: Hendrick Cornelisz. Vroom, Gezicht op Hoorn, 1622 (publiek domein)</small></div></header>
+<div class="bar"><div class="wrap"><input id="q" type="search" placeholder="Zoek een naam of plaats" aria-label="Zoek een naam of plaats" autocomplete="off">
+<nav><a href="#boom">Boom</a><a href="#gezinnen">Gezinnen</a><a href="#opvallend">Opvallend</a><a href="#namen">Namen</a><a href="#uitleg">Uitleg</a></nav></div></div>
+<main class="wrap">
+<section id="res" hidden><h2>Gevonden</h2><p class="lead" id="resn" role="status"></p><ul id="resl"></ul></section>
+<div id="alles">
+<section id="boom"><h2>De boom</h2>
+<p class="lead">Links begint het bij de startpersoon, naar rechts ga je steeds een generatie terug. Met + open je de ouders. Tik op een naam voor alle gegevens.</p>
+<div class="takken" id="takken"></div>
+<div class="knoppen"><button class="knop" id="b-alles">Hele boom open</button><button class="knop" id="b-sib" aria-pressed="false">Alle broers en zussen tonen</button><button class="knop" id="b-begin">Terug naar begin</button><button class="knop" id="b-min" aria-label="Kleiner">−</button><button class="knop" id="b-plus" aria-label="Groter">+</button></div>
+<div id="boomvak" tabindex="0" role="group" aria-label="Stamboom, schuif om meer te zien"><div id="stam"></div></div></section>
+<div id="gezinnen" style="margin-top:54px"></div>
+<section id="opvallend"><h2>Opvallend</h2><p class="lead">Kleine verhalen die tussen de data verstopt zitten.</p><ul class="facts" id="feiten"></ul></section>
+<section id="namen"><h2>Alle namen</h2><p class="lead">Op achternaam. Mensen die mogelijk nog leven staan hier niet bij.</p><details><summary>Toon de hele lijst</summary><ul id="lijst"></ul></details></section>
+</div>
+<section id="uitleg"><h2>Uitleg</h2>
+<p><b>Vanaf wie is er geteld?</b> De pagina begint bij een levend familielid, de startpersoon. Een "oudtante" is dus een oudtante van die persoon.</p>
+<p><b>Wie staat er als "Levend"?</b> Mensen die nog leven of kunnen leven. Zij staan er zonder naam, jaartal of partner. De grens is: geboren vanaf 1916, en geen overlijden gevonden.</p>
+<p><b>Hoe zeker is het?</b> <span class="c z">zeker</span> <span class="c w">waarschijnlijk</span> <span class="c o">onzeker</span> Dat label zegt hoe goed de plek in de familie is onderbouwd. "ca." betekent dat het jaar is berekend uit een leeftijd in een akte.</p>
+<p><b>Waar komt het vandaan?</b> De voorouders zijn grotendeels in de akten zelf nagelezen. De ooms, tantes en andere zijtakken komen vooral uit archiefindexen; de meeste van die akten zijn nog niet zelf gelezen. Staat er geen overlijden bij, dan is het niet gevonden.</p>
+<p><b>Is dit compleet?</b> Nee. Vooral de kinderen van ooms en tantes zijn nog maar voor een deel uitgezocht.</p></section>
+</main>
+<footer><div class="wrap">Klopt er iets niet, of weet je meer? Mail naar <a href="mailto:stamboomonderzoeken@icloud.com">stamboomonderzoeken@icloud.com</a>.<br>Bronnen: Open Archieven en de aangesloten archieven, waaronder Westfries Archief, Noord-Hollands Archief, West-Brabants Archief en Het Flevolands Archief.</div></footer>
+<dialog id="dlg" aria-labelledby="dn"><button class="x" aria-label="Sluiten">×</button><div class="in" id="din"></div></dialog>
+<script src="data.js?v=fdc8751d"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=Object.fromEntries(P.map(p=>[p.id,p]));
+const LAB={z:'zeker',w:'waarschijnlijk',o:'onzeker'};
+const OUDER=['','ouder','grootouder','overgrootouder','betovergrootouder','oudouder','oudgrootouder','oudovergrootouder','oudbetovergrootouder'];
+const gen={};
+(function loop(id,g){if(!id||!M[id]||gen[id]!==undefined)return;gen[id]=g;loop(M[id].f,g+1);loop(M[id].m,g+1)})('D1',0);
+const kids=(f,m)=>P.filter(p=>!p.p&&!p.half&&(f?p.f===f:!p.f)&&(m?p.m===m:!p.m));
+const kleinkids=id=>P.filter(p=>p.p===id);
+const kindOf=a=>P.find(p=>p.v&&gen[p.id]===gen[a.id]-1&&(p.f===a.id||p.m===a.id));
+const sex=(p,m,v,k)=>p.s==='v'?v:p.s==='m'?m:k;
+const kaal=n=>n.replace(/\s*\(.*?\)/g,'');
+const naam=p=>p.lev?(p.id==='D1'?'de startpersoon':'iemand die leeft'):p.n;
+function rel(p){
+ if(p.id==='D1')return 'startpersoon';
+ if(p.v){const g=gen[p.id],w=OUDER[g]||g+'e generatie terug';return p.lev?w:w.replace('ouder',m=>m).replace(/ouder$/,sex(p,'vader','moeder','ouder'))}
+ if(p.p){const o=M[p.p];if(p.lev)return 'kind van '+naam(o);const g=gen[o.f||o.m]-1;return g===1?sex(p,'neef','nicht','kind')+', kind van '+kaal(o.n):'kind van '+kaal(o.n)}
+ const a=M[p.f||p.m],g=gen[a.id]-1,v=kindOf(a),h=p.half?'half':'';
+ if(g===0)return 'broer of zus van de startpersoon';
+ const b=h+sex(p,'broer','zus','broer of zus')+' van '+(v?kaal(v.n):'');
+ if(p.lev)return g===1?'oom of tante':'broer of zus van '+kaal(v.n);
+ const t=g===1?sex(p,'oom','tante',''):g===2?sex(p,'oudoom','oudtante',''):'';
+ return (t?t+', ':'')+b;
+}
+const jr=s=>{const m=/(ca\. )?(\d{4})/.exec(s||'');return m?(m[1]||'')+m[2]:''};
+const jaren=p=>{const b=jr(p.b),d=jr(p.d);return b&&d?(b===d?b:b+' – '+d):b?'geboren '+b:d?'overleden '+d:''};
+const sorteer=l=>[...l].sort((a,b)=>(+(/\d{4}/.exec(a.b||a.d||'')||[9999])[0])-(+(/\d{4}/.exec(b.b||b.d||'')||[9999])[0]));
+const xs=p=>(p.x||[]).map(x=>kaal(x.n)).join(' en ');
+function rij(p,o={}){
+ if(p.lev)return `<button class="p" disabled><b>Levend</b>${o.rel?`<span>${esc(rel(p))}</span>`:''}</button>`;
+ const r=[o.rel&&rel(p),jaren(p),!p.v&&xs(p)&&'× '+xs(p)].filter(Boolean).join(' · ');
+ return `<button class="p${p.v?' v':''}" data-id="${p.id}"><b>${esc(p.n)}</b>${p.v&&o.vo?' (voorouder)':''}<span>${esc(r)}</span></button>`;
+}
+const kidrij=p=>{const k=p.v?[]:kleinkids(p.id);return `<li class="kid">${rij(p,{vo:1})}${k.length?`<ul>${sorteer(k).map(q=>`<li>${rij(q)}</li>`).join('')}</ul>`:''}</li>`};
+const lnk=p=>p.lev?'Levend':`<button class="lnk" data-id="${p.id}">${esc(p.n)}</button>`;
+let y=0;
+/* gezinnen per generatie */
+const par={};
+for(const p of P)if(p.v&&(p.f||p.m)){const k=(p.f||'')+'+'+(p.m||'');par[k]=par[k]||{f:p.f,m:p.m,g:gen[p.id]+1}}
+const KOP=['','De ouders','De grootouders','De overgrootouders','De betovergrootouders','De oudouders','De oudgrootouders','De oudovergrootouders','De oudbetovergrootouders'];
+const UIT=['','Met de broers en zussen van de startpersoon.','Hun kinderen zijn de ooms en tantes, met waar gevonden ook de neven en nichten.','Hun kinderen zijn de oudooms en oudtantes: broers en zussen van een opa of oma.'];
+function gezin(c){
+ const a=M[c.f],b=M[c.m],k=kids(c.f,c.m);
+ let h=`<article class="fam"><h3>${[a,b].filter(Boolean).map(lnk).join(' <span>&amp;</span> ')}</h3>`;
+ const hw=HUW[c.f];
+ h+=`<p>${hw&&b?'Getrouwd '+esc(hw)+'. ':''}${k.length} ${k.length===1?'kind':'kinderen'} gevonden.</p><ul>${sorteer(k).map(kidrij).join('')}</ul>`;
+ for(const o of [a,b])if(o)for(const x of o.x||[]){
+  const hk=P.filter(p=>p.half&&(p.f===o.id||p.m===o.id)&&p.xn===x.n);
+  h+=`<p style="margin-top:14px">${esc(kaal(o.n))} ook met <b>${esc(x.n)}</b>${x.h?', '+esc(x.h):''}. ${esc(x.note)}</p>${hk.length?`<ul>${sorteer(hk).map(kidrij).join('')}</ul>`:''}`;
+ }
+ return h+'</article>';
+}
+let g='';
+for(let i=1;i<=8;i++){const l=Object.values(par).filter(c=>c.g===i);if(!l.length)continue;
+ g+=`<section id="gen${i}"><h2>${KOP[i]}</h2><p class="lead">${UIT[i]||'Met alle kinderen die van hen zijn gevonden.'}</p><div class="fams">${l.map(gezin).join('')}</div></section>`}
+$('#gezinnen').innerHTML=g;
+/* tellingen */
+const nx=P.reduce((n,p)=>n+(p.x||[]).filter(x=>!x.id).length,0);
+$('#tel').textContent=`Samen ${P.length+nx} mensen: ${P.filter(p=>p.v).length-1} voorouders, ${P.filter(p=>!p.v&&!p.p).length} broers en zussen van hen of van de startpersoon, ${P.filter(p=>p.p).length} van hun kinderen en ${nx} partners. Tik op een naam voor meer.`;
+/* boom */
+const sibs=p=>P.filter(k=>k!==p&&!k.p&&((p.f&&k.f===p.f)||(p.m&&k.m===p.m)));
+const TAK={D4:1,D5:2,D6:3,D7:4};
+function knoop(id){
+ const p=M[id],s=sorteer(sibs(p)),ou=[p.f,p.m].filter(Boolean),half=k=>k.half?' (half)':'';
+ return `<div class="nd${TAK[id]?' t'+TAK[id]:''}" data-n="${id}"><div class="blad">${p.lev?`<button class="p v" disabled><b>Levend</b><span>${esc(rel(p))}</span></button>`:rij(p,{rel:1})}
+ ${s.length?`<button class="sib" aria-expanded="false" data-l="${s.length} ${s.some(k=>k.half)?'(half)broers en -zussen':s.length===1?'broer of zus':'broers en zussen'}"></button><ul hidden>${s.map(k=>{const kk=kleinkids(k.id);return `<li data-n="${k.id}">${rij(k).replace('</b>',half(k)+'</b>')}${kk.length?`<ul>${sorteer(kk).map(q=>`<li data-n="${q.id}">${rij(q)}</li>`).join('')}</ul>`:''}</li>`}).join('')}</ul>`:''}</div>
+ ${ou.length?`<button class="op" aria-expanded="false" data-w="${esc(p.lev?'de startpersoon':kaal(p.n))}"></button><div class="up" hidden>${ou.map(knoop).join('')}</div>`:''}</div>`;
+}
+const vak=$('#boomvak'),stam=$('#stam');
+stam.innerHTML=knoop('D1');
+const zet=(b,a)=>{b.setAttribute('aria-expanded',a);b.nextElementSibling.hidden=!a;
+ if(b.className==='op'){b.textContent=a?'−':'+';b.setAttribute('aria-label',(a?'Verberg':'Toon')+' de ouders van '+b.dataset.w)}else b.textContent=(a?'Verberg ':'Toon ')+b.dataset.l};
+const diepte=n=>{for(const b of stam.querySelectorAll('.op'))zet(b,gen[b.parentNode.dataset.n]<n)};
+let sibAan=false;
+const alleSibs=a=>{sibAan=a;$('#b-sib').setAttribute('aria-pressed',a);$('#b-sib').textContent=a?'Alle broers en zussen verbergen':'Alle broers en zussen tonen';for(const b of stam.querySelectorAll('.sib'))zet(b,a)};
+let zm=1;const zoom=z=>{const cx=(vak.scrollLeft+vak.clientWidth/2)/zm,cy=(vak.scrollTop+vak.clientHeight/2)/zm;zm=Math.min(1.4,Math.max(.4,z));stam.style.zoom=zm;vak.scrollLeft=cx*zm-vak.clientWidth/2;vak.scrollTop=cy*zm-vak.clientHeight/2};
+const naarBlad=(el,links)=>{const r=el.getBoundingClientRect(),v=vak.getBoundingClientRect();vak.scrollTop+=r.top+r.height/2-v.top-vak.clientHeight/2;vak.scrollLeft+=links?r.left-v.left-14:r.left+r.width/2-v.left-vak.clientWidth/2};
+const begin=()=>{zoom(1);alleSibs(false);diepte(2);naarBlad(stam.querySelector('.blad'),1)};
+begin();
+$('#takken').innerHTML=Object.entries(TAK).map(([i,n])=>`<span class="t${n}">${esc(kaal(M[i].n).replace(/^\S+ (Petrus )?/,''))}</span>`).join('');
+$('#b-alles').onclick=()=>{diepte(99);naarBlad(stam.querySelector('.blad'),1)};
+$('#b-sib').onclick=()=>{alleSibs(!sibAan);naarBlad(stam.querySelector('.blad'),1)};
+$('#b-begin').onclick=begin;$('#b-min').onclick=()=>zoom(zm-.15);$('#b-plus').onclick=()=>zoom(zm+.15);
+stam.addEventListener('click',e=>{const b=e.target.closest('.op,.sib');if(!b)return;
+ const y0=b.getBoundingClientRect();zet(b,b.getAttribute('aria-expanded')!=='true');const y1=b.getBoundingClientRect();vak.scrollTop+=y1.top-y0.top;vak.scrollLeft+=y1.left-y0.left});
+let pk=null;
+vak.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button&&!e.target.closest('button'))pk=[e.clientX,e.clientY,vak.scrollLeft,vak.scrollTop]});
+addEventListener('pointermove',e=>{if(!pk)return;vak.classList.add('pak');vak.scrollLeft=pk[2]+pk[0]-e.clientX;vak.scrollTop=pk[3]+pk[1]-e.clientY});
+addEventListener('pointerup',()=>{pk=null;vak.classList.remove('pak')});
+function inBoom(id){
+ $('#q').value='';zoek();
+ const el=stam.querySelector(`[data-n="${id}"]`);
+ for(let x=el.parentElement;x!==stam;x=x.parentElement)if(x.hidden)zet(x.previousElementSibling,true);
+ $('#boom').scrollIntoView();y=scrollY;
+ const doel=el.classList.contains('nd')?el.querySelector('.blad'):el.querySelector('.p');
+ naarBlad(doel);stam.querySelectorAll('.hier').forEach(x=>x.classList.remove('hier'));(doel.closest('.blad')).classList.add('hier');
+}
+/* opvallend */
+const vind=(n,j)=>{const p=P.find(p=>!p.lev&&p.n===n&&(p.b+' '+p.d).includes(j));if(!p)throw Error('niet gevonden: '+n);return p};
+const L=(n,j,t)=>`<button class="lnk" data-id="${vind(n,j).id}">${esc(t||n)}</button>`;
+$('#feiten').innerHTML=[
+ `Twee broers en twee zussen: ${L('Jan Mars','1909')} trouwde in 1865 op Urk met Jannetje van Urk. Vier jaar later trouwde zijn broer ${L('Klaas Mars','1926','Klaas')} met haar zus ${L('Elisabet van Urk','1838','Elisabet')}.`,
+ `Drie doden in zeven weken: in Obdam en Nibbixwoud stierven eind 1870 zoon ${L('Pieter Deen','1870')}, vader ${L('Volkert Deen','1870','Volkert')} en moeder ${L('Teetje Blokker','1870','Teetje')}.`,
+ `${L('Maria Wijs','1769')} trouwde in 1820 in Standdaarbuiten. Zij was 51, haar man Willem van Eekeren 26.`,
+ `Op Urk stierf ${L('Meindert van Urk','1844')} op 7 november 1844, 28 jaar oud. Een dag later stierf zijn broertje ${L('Evert van Urk','1844','Evert')}, elf jaar.`,
+ `De zussen ${L('Ede Mars','1849','Ede')} en ${L('Marretje Mars','1849')} stierven in augustus 1849 op Urk, vier dagen na elkaar.`,
+ `Grootste leeftijd in de zijtakken: ${L('Pieter Wijs','1964')} en ${L('Aafje Brugman','1934')} werden allebei 93. Pieters moeder stierf acht dagen na zijn geboorte.`
+].map(t=>`<li>${t}</li>`).join('');
+/* namenlijst */
+const ach=n=>{const w=kaal(n).split(' ');const i=w.findIndex((x,i)=>i&&/^(de|den|van|der|'t|in|ter)$/.test(x));let r=i>0?w.slice(i):w.slice(-1);while(r.length>1&&/^[a-z']/.test(r[0]))r=r.slice(1);return r.join(' ')};
+const rest=[];
+for(const p of P){if(p.lev)continue;rest.push({n:p.n,h:rij(p,{rel:1}),z:(p.n+' '+(p.b||'')+' '+(p.d||'')+' '+(p.o||'')+' '+rel(p))});
+ for(const x of p.x||[])if(!x.id)rest.push({n:x.n,h:`<button class="p" data-id="${p.id}"><b>${esc(x.n)}</b><span>${esc(['partner van '+kaal(p.n),jaren(x)].filter(Boolean).join(' · '))}</span></button>`,z:x.n+' '+(x.b||'')+' '+(x.d||'')+' '+(x.o||'')+' '+(x.h||'')})}
+rest.sort((a,b)=>ach(a.n).localeCompare(ach(b.n),'nl')||a.n.localeCompare(b.n,'nl'));
+let vorige='';
+$('#lijst').innerHTML=rest.map(r=>{const a=ach(r.n)[0].toUpperCase(),k=a!==vorige?`<li><h3>${esc(a)}</h3></li>`:'';vorige=a;return k+`<li>${r.h}</li>`}).join('');
+/* zoeken */
+const plat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ij/g,'y').replace(/ff/g,'f');
+for(const r of rest)r.z=plat(r.z);
+function zoek(){
+ const q=plat($('#q').value.trim()),aan=q.length>1;$('#res').hidden=!aan;$('#alles').hidden=aan;if(!aan)return;
+ const w=q.split(/\s+/),t=rest.filter(r=>w.every(x=>r.z.includes(x)));
+ $('#resn').textContent=t.length?t.length+(t.length===1?' persoon':' mensen'):'Niemand gevonden. Probeer alleen de achternaam, of een plaats.';
+ $('#resl').innerHTML=t.map(r=>`<li class="kid">${r.h}</li>`).join('');
+}
+$('#q').addEventListener('input',()=>{zoek();if(!$('#res').hidden&&$('.bar').getBoundingClientRect().top<=0)$('#res').scrollIntoView()});
+document.querySelectorAll('.bar nav a').forEach(a=>a.addEventListener('click',()=>{if($('#q').value){$('#q').value='';zoek()}}));
+/* persoonskaart */
+const dlg=$('#dlg');
+function kaart(id){
+ const p=M[id];if(!p||p.lev)return dicht();
+ const ou=p.p?null:[p.f,p.m].filter(Boolean).map(i=>M[i]);
+ const o1=p.p&&M[p.p];
+ const eigen=p.v?P.filter(k=>k.f===id||k.m===id):kleinkids(id);
+ const echt=p.v?[...new Set(P.filter(k=>k.v&&(k.f===id||k.m===id)).map(k=>k.f===id?k.m:k.f).filter(Boolean))]:[];
+ const broers=p.p?kleinkids(p.p).filter(k=>k!==p):p.f||p.m?P.filter(k=>k!==p&&!k.p&&((p.f&&k.f===p.f)||(p.m&&k.m===p.m))):[];
+ const dd=(t,v)=>v?`<dt>${t}</dt><dd>${v}</dd>`:'';
+ const pt=[...echt.map(i=>{const h=HUW[p.s==='m'?id:i];return lnk(M[i])+(h?'<br>getrouwd '+esc(h):'')}),
+  ...(p.x||[]).map(x=>(x.id?lnk(M[x.id]):esc(x.n))+[x.b&&(/^[^\d]*$/.test(x.b)?'uit '+x.b:'geboren '+x.b),x.d&&'overleden '+x.d,x.o,x.h&&'getrouwd '+x.h].filter(Boolean).map(t=>'<br>'+esc(t)).join('')+(x.note?'<br>'+esc(x.note):''))];
+ $('#din').innerHTML=`<h2 id="dn" tabindex="-1">${esc(p.n)}</h2><div>${esc(rel(p))}</div><span class="c ${p.c}">${LAB[p.c]}</span>
+ <dl>${dd(/^ge(doopt|boren)/.test(p.b||'')?(p.b.startsWith('gedoopt')?'Gedoopt':'Geboren'):'Geboren',esc((p.b||'').replace(/^(gedoopt|geboren in) /,'')))}${dd('Overleden',esc((p.d||'').replace(/^begraven /,'begraven ')))}${dd('Werk',esc(p.o))}
+ ${dd('Ouders',ou?ou.map(lnk).join('<br>')+(p.xn?'<br>'+esc(p.xn):''):lnk(o1)+(o1.x||[]).slice(0,1).filter(()=>o1.x.length===1).map(x=>'<br>'+esc(x.n)).join(''))}
+ ${dd(pt.length>1?'Partners':'Partner',pt.map(t=>`<div style="margin-bottom:8px">${t}</div>`).join(''))}</dl>
+ <button class="knop" id="toonboom" data-b="${id}">Toon in de boom</button>
+ ${p.t?`<p>${esc(p.t)}</p>`:''}
+ ${eigen.length?`<h3>Kinderen</h3><ul>${sorteer(eigen).map(k=>`<li class="kid">${rij(k)}</li>`).join('')}</ul>`:''}
+ ${broers.length?`<h3>Broers en zussen</h3><ul>${sorteer(broers).map(k=>`<li class="kid">${rij(k)}</li>`).join('')}</ul>`:''}
+ ${p.src?`<h3>Akten</h3><div class="srcs">${p.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('')}</div>`:''}`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('#dn').focus({preventScroll:true});
+}
+function dicht(){if(dlg.open)dlg.close()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){if(!dlg.open)y=scrollY;location.hash='p-'+b.dataset.id}});
+dlg.addEventListener('click',e=>{const b=e.target.closest('#toonboom');if(b){dicht();inBoom(b.dataset.b)}else if(e.target===dlg||e.target.closest('.x'))dicht()});
+dlg.addEventListener('close',()=>{if(location.hash.startsWith('#p-'))history.replaceState(null,'',location.pathname+location.search);scrollTo(0,y)});
+const route=()=>{const m=/^#p-(\w+)$/.exec(location.hash);m?kaart(m[1]):dicht()};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
