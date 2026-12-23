@@ -115,14 +115,14 @@ footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:16px;c
 </div>
 <section id="uitleg"><h2>Uitleg</h2>
 <p><b>Vanaf wie is er geteld?</b> De pagina begint bij een levend familielid, de startpersoon. Een "oudtante" is dus een oudtante van die persoon.</p>
-<p><b>Wie staat er als "Levend"?</b> Mensen die nog leven of kunnen leven. Zij staan er zonder naam, jaartal of partner. De grens is: geboren vanaf 1916, en geen overlijden gevonden.</p>
+<p><b>Van wie staat er alleen een voornaam?</b> Mensen die nog leven of kunnen leven. Zij staan er zonder achternaam, jaartal, plaats of partner. De grens is: geboren vanaf 1916, en geen overlijden gevonden.</p>
 <p><b>Hoe zeker is het?</b> <span class="c z">zeker</span> <span class="c w">waarschijnlijk</span> <span class="c o">onzeker</span> Dat label zegt hoe goed de plek in de familie is onderbouwd. "ca." betekent dat het jaar is berekend uit een leeftijd in een akte.</p>
 <p><b>Waar komt het vandaan?</b> De voorouders zijn grotendeels in de akten zelf nagelezen. De ooms, tantes en andere zijtakken komen vooral uit archiefindexen; de meeste van die akten zijn nog niet zelf gelezen. Staat er geen overlijden bij, dan is het niet gevonden.</p>
 <p><b>Is dit compleet?</b> Nee. Vooral de kinderen van ooms en tantes zijn nog maar voor een deel uitgezocht.</p></section>
 </main>
 <footer><div class="wrap">Klopt er iets niet, of weet je meer? Mail naar <a href="mailto:stamboomonderzoeken@icloud.com">stamboomonderzoeken@icloud.com</a>.<br>Bronnen: Open Archieven en de aangesloten archieven, waaronder Westfries Archief, Noord-Hollands Archief, West-Brabants Archief en Het Flevolands Archief.</div></footer>
 <dialog id="dlg" aria-labelledby="dn"><button class="x" aria-label="Sluiten">×</button><div class="in" id="din"></div></dialog>
-<script src="data.js?v=4e454123"></script>
+<script src="data.js?v=7d64025b"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -137,7 +137,8 @@ const kleinkids=id=>P.filter(p=>p.p===id);
 const kindOf=a=>P.find(p=>p.v&&gen[p.id]===gen[a.id]-1&&(p.f===a.id||p.m===a.id));
 const sex=(p,m,v,k)=>p.s==='v'?v:p.s==='m'?m:k;
 const kaal=n=>n.replace(/\s*\(.*?\)/g,'');
-const naam=p=>p.lev?(p.id==='D1'?'de startpersoon':'iemand die leeft'):p.n;
+const LEEFT=p=>p.id==='D1'?'leeft':'leeft of kan nog leven';
+const naam=p=>p.lev?p.n:p.n;
 function rel(p){
  if(p.id==='D1')return 'startpersoon';
  if(p.v){const g=gen[p.id],w=OUDER[g]||g+'e generatie terug';return p.lev?w:w.replace('ouder',m=>m).replace(/ouder$/,sex(p,'vader','moeder','ouder'))}
@@ -154,12 +155,12 @@ const jaren=p=>{const b=jr(p.b),d=jr(p.d);return b&&d?(b===d?b:b+' – '+d):b?'g
 const sorteer=l=>[...l].sort((a,b)=>(+(/\d{4}/.exec(a.b||a.d||'')||[9999])[0])-(+(/\d{4}/.exec(b.b||b.d||'')||[9999])[0]));
 const xs=p=>(p.x||[]).map(x=>kaal(x.n)).join(' en ');
 function rij(p,o={}){
- if(p.lev)return `<button class="p" disabled><b>Levend</b>${o.rel?`<span>${esc(rel(p))}</span>`:''}</button>`;
+ if(p.lev)return `<button class="p" disabled><b>${esc(p.n)}</b><span>${o.rel?esc(rel(p))+' · ':''}${LEEFT(p)}</span></button>`;
  const r=[o.rel&&rel(p),jaren(p),!p.v&&xs(p)&&'× '+xs(p)].filter(Boolean).join(' · ');
  return `<button class="p${p.v?' v':''}" data-id="${p.id}"><b>${esc(p.n)}</b>${p.v&&o.vo?' (voorouder)':''}<span>${esc(r)}</span></button>`;
 }
 const kidrij=p=>{const k=p.v?[]:kleinkids(p.id);return `<li class="kid">${rij(p,{vo:1})}${k.length?`<ul>${sorteer(k).map(q=>`<li>${rij(q)}</li>`).join('')}</ul>`:''}</li>`};
-const lnk=p=>p.lev?'Levend':`<button class="lnk" data-id="${p.id}">${esc(p.n)}</button>`;
+const lnk=p=>p.lev?esc(p.n):`<button class="lnk" data-id="${p.id}">${esc(p.n)}</button>`;
 let y=0;
 /* gezinnen per generatie */
 const par={};
@@ -189,7 +190,7 @@ const sibs=p=>P.filter(k=>k!==p&&!k.p&&((p.f&&k.f===p.f)||(p.m&&k.m===p.m)));
 const TAK={D4:1,D5:2,D6:3,D7:4};
 function knoop(id){
  const p=M[id],s=sorteer(sibs(p)),ou=[p.f,p.m].filter(Boolean),half=k=>k.half?' (half)':'';
- return `<div class="nd${TAK[id]?' t'+TAK[id]:''}" data-n="${id}"><div class="blad">${p.lev?`<button class="p v" disabled><b>Levend</b><span>${esc(rel(p))}</span></button>`:rij(p,{rel:1})}
+ return `<div class="nd${TAK[id]?' t'+TAK[id]:''}" data-n="${id}"><div class="blad">${p.lev?`<button class="p v" disabled><b>${esc(p.n)}</b><span>${esc(rel(p))} · ${LEEFT(p)}</span></button>`:rij(p,{rel:1})}
  ${s.length?`<button class="sib" aria-expanded="false" data-l="${s.length} ${s.some(k=>k.half)?'(half)broers en -zussen':s.length===1?'broer of zus':'broers en zussen'}"></button><ul hidden>${s.map(k=>{const kk=kleinkids(k.id);return `<li data-n="${k.id}">${rij(k).replace('</b>',half(k)+'</b>')}${kk.length?`<ul>${sorteer(kk).map(q=>`<li data-n="${q.id}">${rij(q)}</li>`).join('')}</ul>`:''}</li>`}).join('')}</ul>`:''}</div>
  ${ou.length?`<button class="op" aria-expanded="false" data-w="${esc(p.lev?'de startpersoon':kaal(p.n))}"></button><div class="up" hidden>${ou.map(knoop).join('')}</div>`:''}</div>`;
 }
