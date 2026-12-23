@@ -122,7 +122,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 50px;font-size:16px;c
 </main>
 <footer><div class="wrap">Klopt er iets niet, of weet je meer? Mail naar <a href="mailto:stamboomonderzoeken@icloud.com">stamboomonderzoeken@icloud.com</a>.<br>Bronnen: Open Archieven en de aangesloten archieven, waaronder Westfries Archief, Noord-Hollands Archief, West-Brabants Archief en Het Flevolands Archief.</div></footer>
 <dialog id="dlg" aria-labelledby="dn"><button class="x" aria-label="Sluiten">×</button><div class="in" id="din"></div></dialog>
-<script src="data.js?v=7d64025b"></script>
+<script src="data.js?v=bc940e70"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -175,6 +175,10 @@ function gezin(c){
  for(const o of [a,b])if(o)for(const x of o.x||[]){
   const hk=P.filter(p=>p.half&&(p.f===o.id||p.m===o.id)&&p.xn===x.n);
   h+=`<p style="margin-top:14px">${esc(kaal(o.n))} ook met <b>${esc(x.n)}</b>${x.h?', '+esc(x.h):''}. ${esc(x.note)}</p>${hk.length?`<ul>${sorteer(hk).map(kidrij).join('')}</ul>`:''}`;
+ }
+ if(a&&b)for(const o of [a,b]){
+  const hk=P.filter(p=>!p.v&&!p.half&&!p.p&&((p.f===o.id&&!p.m)||(p.m===o.id&&!p.f)));
+  if(hk.length)h+=`<p style="margin-top:14px">Kind van ${esc(kaal(o.n))}, andere ouder niet genoemd.</p><ul>${sorteer(hk).map(kidrij).join('')}</ul>`;
  }
  return h+'</article>';
 }
